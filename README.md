@@ -3,8 +3,7 @@
 `se7enxweb/exponential-platform-joomla-bridge` adds Joomla 5 and 6 to the Exponential Platform
 Multi-Kernel Bridge (MKB), **proxy only**.
 
-> **Status: private, in development.** Not on Packagist and not released. Branch `4.x`: DXP 4.6
-> (Synergy 5.4, PHP 7.4 to 8.5); `5.x` and `6.x` for the newer lines.
+> **Status: private, in development.** Not on Packagist and not released. Branch `3.x`: DXP 3.3 (Synergy 5.4, PHP 8.0+).
 
 Why proxy only: Joomla ships its own Composer tree (`libraries/vendor`) with its own autoloader.
 Against DXP 5.x, six of its libraries are on another major than the platform's (lcobucci/jwt 4 vs 5,
