@@ -106,11 +106,13 @@ final class JoomlaBridgeTest extends TestCase
         self::assertNotNull($p->refuse(['extension:install', '--url=x']));
         self::assertNull($p->refuse(['site:list']));
         $root = getenv('MKB_JOOMLA_ROOT');
-        if (!$root) {
+        // Joomla's console needs Joomla's PHP (8.3+ for Joomla 6); kernel:run uses the pool's PHP.
+        $php = getenv('MKB_JOOMLA_PHP') ?: PHP_BINARY;
+        if (!$root || (PHP_BINARY === $php && \PHP_VERSION_ID < 80300)) {
             return;
         }
         $spec = $p->spec(new RunContext('portal', 'joomla', ['mode' => 'proxy', 'root' => $root], '/unused', ['list']));
-        $process = new Process(array_merge([PHP_BINARY], $spec->script), $spec->cwd);
+        $process = new Process(array_merge([$php], $spec->script), $spec->cwd);
         $process->run();
         self::assertSame(0, $process->getExitCode(), $process->getErrorOutput());
         self::assertStringContainsString('scheduler:run', $process->getOutput());
