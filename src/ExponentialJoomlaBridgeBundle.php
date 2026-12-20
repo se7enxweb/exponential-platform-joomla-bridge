@@ -20,6 +20,7 @@ final class ExponentialJoomlaBridgeBundle extends Bundle
     {
         $container->register(JoomlaAddSteps::class)->addTag(ExponentialMultiKernelExtension::ADD_STEP_TAG);
         $container->register(JoomlaRunProvider::class)->addTag(ExponentialMultiKernelExtension::RUN_TAG);
+        $container->register(\Exponential\MultiKernel\Joomla\Remove\JoomlaRemoveSteps::class)->addTag(ExponentialMultiKernelExtension::REMOVE_STEP_TAG);
     }
 
     public function getPath(): string
