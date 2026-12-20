@@ -33,8 +33,18 @@ final class JoomlaProxyTest extends TestCase
         self::assertSame(200, $admin['status']);
         self::assertStringContainsString('administrator', $admin['body']);
 
-        // With a signed identity the companion runs; without keys in the pool it refuses quietly.
-        $token = (new AssertionSigner(new KeyRing(['k1' => str_repeat('k', 32)])))->sign(new Identity('14', 'admin'), 'portal', 'GET', '/', '', 'rid');
-        self::assertSame(200, $t->send('GET', '/', '', ['x-exp-kernel-identity' => $token], '', $info)['status']);
+        // With the companion enabled and the pool holding the key (MKB_JOOMLA_KEY, base64) a signed
+        // identity logs the linked user in for that request only; a replay is refused.
+        $key = getenv('MKB_JOOMLA_KEY');
+        if (!$key) {
+            return;
+        }
+        $signer = new AssertionSigner(new KeyRing(['k1' => (string) base64_decode((string) $key, true)]));
+        $token = $signer->sign(new Identity('14', (string) (getenv('MKB_JOOMLA_LOGIN') ?: 'admin')), 'portal', 'GET', '/administrator/', '', 'rid');
+        $signed = $t->send('GET', '/administrator/', '', ['x-exp-kernel-identity' => $token], '', $info);
+        self::assertStringContainsString('com_cpanel', $signed['body'], 'the administrator dashboard, not the login form');
+        $replay = $t->send('GET', '/administrator/', '', ['x-exp-kernel-identity' => $token], '', $info);
+        self::assertStringContainsString('name="username"', $replay['body'], 'a replayed assertion logs nobody in');
+        self::assertStringContainsString('name="username"', $admin['body'], 'without an assertion: the login form');
     }
 }
