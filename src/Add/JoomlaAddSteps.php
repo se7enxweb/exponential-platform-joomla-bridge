@@ -23,12 +23,25 @@ use Symfony\Component\Filesystem\Filesystem;
  */
 final class JoomlaAddSteps implements AddStepProviderInterface
 {
-    public const string RELEASE_URL = 'https://github.com/joomla/joomla-cms/releases/download/%1$s/Joomla_%1$s-Stable-Full_Package.tar.gz';
+    /**
+     * @readonly
+     */
+    private ReleaseFetcherInterface $fetcher;
+    /**
+     * @readonly
+     */
+    private Filesystem $fs;
+    /**
+     * @var string
+     */
+    public const RELEASE_URL = 'https://github.com/joomla/joomla-cms/releases/download/%1$s/Joomla_%1$s-Stable-Full_Package.tar.gz';
 
-    public function __construct(
-        private readonly ReleaseFetcherInterface $fetcher = new HttpReleaseFetcher(),
-        private readonly Filesystem $fs = new Filesystem(),
-    ) {
+    public function __construct(?ReleaseFetcherInterface $fetcher = null, ?Filesystem $fs = null)
+    {
+        $fetcher ??= new HttpReleaseFetcher();
+        $fs ??= new Filesystem();
+        $this->fetcher = $fetcher;
+        $this->fs = $fs;
     }
 
     public function supports(string $kernel): bool

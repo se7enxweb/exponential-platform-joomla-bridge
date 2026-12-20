@@ -42,10 +42,12 @@ final class JoomlaBridgeTest extends TestCase
     {
         $archive = $this->archive;
         $fetcher = new class ($archive) implements ReleaseFetcherInterface {
+            private string $archive;
             public ?string $url = null;
 
-            public function __construct(private string $archive)
+            public function __construct(string $archive)
             {
+                $this->archive = $archive;
             }
 
             public function fetch(string $url, string $target): void

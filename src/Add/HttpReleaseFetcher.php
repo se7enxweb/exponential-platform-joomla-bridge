@@ -8,7 +8,7 @@ final class HttpReleaseFetcher implements ReleaseFetcherInterface
 {
     public function fetch(string $url, string $target): void
     {
-        if (!str_starts_with($url, 'https://')) {
+        if (strncmp($url, 'https://', strlen('https://')) !== 0) {
             throw new \RuntimeException('Releases are fetched over https only.');
         }
         $in = @fopen($url, 'r', false, stream_context_create(['http' => ['timeout' => 120, 'follow_location' => 1, 'user_agent' => 'exponential-multi-kernel']]));

@@ -15,7 +15,10 @@ use Exponential\MultiKernel\Run\RunSpec;
  */
 final class JoomlaRunProvider implements RunProviderInterface
 {
-    private const array REFUSED = ['core:update', 'extension:install', 'extension:remove', 'update:joomla:remove-old-files'];
+    /**
+     * @var mixed[]
+     */
+    private const REFUSED = ['core:update', 'extension:install', 'extension:remove', 'update:joomla:remove-old-files'];
 
     public function supports(string $kernel): bool
     {
@@ -30,7 +33,7 @@ final class JoomlaRunProvider implements RunProviderInterface
     public function refuse(array $args): ?string
     {
         foreach ($args as $a) {
-            if (str_starts_with($a, '-')) {
+            if (strncmp($a, '-', strlen('-')) === 0) {
                 continue;
             }
 
