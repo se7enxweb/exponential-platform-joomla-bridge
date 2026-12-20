@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>System - Exponential Multi-Kernel companion</name>
+    <author>7x</author>
+    <license>GNU General Public License version 2 or later</license>
+    <version>6.0.0</version>
+    <description>Applies the identity the Exponential platform signed for this request (proxy mode). Installed by exponential:kernel:add; do not edit.</description>
+    <namespace path="src">Exp\Plugin\System\Expmkb</namespace>
+    <files>
+        <folder plugin="expmkb">services</folder>
+        <folder>src</folder>
+    </files>
+</extension>
