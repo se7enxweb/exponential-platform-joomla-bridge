@@ -1,0 +1,41 @@
+# Exponential Platform Joomla bridge
+
+`se7enxweb/exponential-platform-joomla-bridge` adds Joomla 5 and 6 to the Exponential Platform
+Multi-Kernel Bridge (MKB), **proxy only**.
+
+> **Status: private, in development.** Not on Packagist and not released.
+
+Why proxy only: Joomla ships its own Composer tree (`libraries/vendor`) with its own autoloader.
+Against DXP 5.x, six of its libraries are on another major than the platform's (lcobucci/jwt 4 vs 5,
+psr/link 1 vs 2, symfony/uid, validator, web-link and yaml 6.4 vs 7.4); in one process the
+platform's copies would load and Joomla would run on APIs it was not built for (WP0).
+
+## What it does
+
+- `exponential:kernel:add joomla --kernel-version=6 --set joomla-release=6.2.2 --set joomla-sha256=<sha256>`:
+  Joomla is not a Composer package, so the release archive is fetched from the Joomla releases on
+  GitHub and unpacked only when its SHA-256 matches the one given; then the companion plugin, the
+  PHP-FPM pool with Joomla's three front controllers (site, `administrator/`, `api/`) and the signing
+  key file. `--apply-system` installs the pool. Install the site with Joomla's CLI installer.
+- `exponential:kernel:run <name> -- <args>`: Joomla's console (`cli/joomla.php`); `--cron` runs
+  `scheduler:run --all`. Installing or updating code from the console is refused.
+- Companion `plg_system_expmkb` (system plugin): verifies the platform's signed identity, refuses
+  replays across the pool, links the platform user (profile key `expmkb.sub`, or by username/e-mail
+  with `EXP_MKB_LINK_BY_LOGIN`) and loads that identity for the request.
+
+Tested against a real Joomla 6.2.2: site and administrator 200 through the FastCGI transport; a
+signed identity opens the administrator dashboard, a replayed one gets the login form.
+
+## Tests
+
+```bash
+vendor/bin/phpunit
+MKB_JOOMLA_ROOT=... MKB_JOOMLA_SOCKET=unix:///... MKB_JOOMLA_KEY=<base64 key of the pool> \
+MKB_JOOMLA_LOGIN=<an administrator> vendor/bin/phpunit --testsuite integration
+```
+
+CI needs the repository secret `MKB_BUNDLE_TOKEN`.
+
+## License
+
+GPL-2.0-or-later. See `LICENSE`.
