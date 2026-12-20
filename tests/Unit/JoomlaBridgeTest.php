@@ -107,7 +107,7 @@ final class JoomlaBridgeTest extends TestCase
         if (!$root) {
             return;
         }
-        $spec = $p->spec(new RunContext('portal', 'joomla', ['mode' => 'proxy', 'root' => $root], '/unused', ['list', '--format=json']));
+        $spec = $p->spec(new RunContext('portal', 'joomla', ['mode' => 'proxy', 'root' => $root], '/unused', ['list']));
         $process = new Process(array_merge([PHP_BINARY], $spec->script), $spec->cwd);
         $process->run();
         self::assertSame(0, $process->getExitCode(), $process->getErrorOutput());
