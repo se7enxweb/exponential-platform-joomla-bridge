@@ -22,6 +22,7 @@
     "require": {
         "php": ">=7.4",
         "se7enxweb/exponential-platform-multi-kernel-bundle": "^2.0@dev",
+        "se7enxweb/exponential-platform-multi-kernel-profile-joomla": "^1.0@dev",
         "symfony/dependency-injection": "^3.4",
         "symfony/http-kernel": "^3.4",
         "symfony/filesystem": "^3.4"
@@ -35,6 +36,10 @@
         "mkb-bundle": {
             "type": "vcs",
             "url": "https://github.com/se7enxweb/exponential-platform-multi-kernel-bundle"
+        },
+        "mkb-profile-joomla": {
+            "type": "vcs",
+            "url": "https://github.com/se7enxweb/exponential-platform-multi-kernel-profile-joomla"
         }
     },
     "autoload": {
