@@ -57,7 +57,7 @@ final class JoomlaBridgeTest extends TestCase
             }
         };
         $decision = (new CompatibilityChecker($gates))->decide('5.x', 'joomla', '6', $mode);
-        $context = new AddContext('portal', 'joomla', '6', '5.x', $decision, $this->project, 'www.example.com', 'mysql', ['kernel' => 'joomla', 'mode' => $decision->mode->value], $options + ['pool-user' => 'example']);
+        $context = new AddContext('portal', 'joomla', '6', '5.x', $decision, $this->project, 'www.example.com', 'mysql', ['kernel' => 'joomla', 'mode' => $decision->mode], $options + ['pool-user' => 'example']);
 
         return [(new JoomlaAddSteps($fetcher))->steps($context), $context, $fetcher];
     }
