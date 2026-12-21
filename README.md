@@ -6,6 +6,8 @@ Multi-Kernel Bridge (MKB), **proxy only**.
 > **Status: private, in development.** Not on Packagist and not released. Branch `5.x`: DXP 5.x
 > (Synergy 7.4, PHP 8.3+); branch `6.x`: DXP 6.x.
 
+Install guide: [`docs/install.md`](docs/install.md). Upgrade notes: [`UPGRADE.md`](UPGRADE.md).
+
 Why proxy only: Joomla ships its own Composer tree (`libraries/vendor`) with its own autoloader.
 Against DXP 5.x, six of its libraries are on another major than the platform's (lcobucci/jwt 4 vs 5,
 psr/link 1 vs 2, symfony/uid, validator, web-link and yaml 6.4 vs 7.4); in one process the
@@ -36,6 +38,11 @@ MKB_JOOMLA_LOGIN=<an administrator> vendor/bin/phpunit --testsuite integration
 ```
 
 CI needs the repository secret `MKB_BUNDLE_TOKEN`.
+
+## Code quality
+
+PHPStan level 8 (`phpstan.neon.dist`) and the Symfony coding standard
+(`.php-cs-fixer.dist.php`), both in CI next to the tests.
 
 ## License
 
