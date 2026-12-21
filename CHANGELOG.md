@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased (3.x)
+## 1.1.0.0 (2026-12-21)
 
-The first tagged release of this branch will be `3.0.0.0`; for DXP 3.3, same code as `4.x`.
+The first release of this branch; for DXP 3.3, same code as `4.x`.
 
 - Added: Joomla 5 and 6, proxy only: release install with a required SHA-256 check, PHP-FPM pool
   with site, administrator and api front controllers, signing key file.
