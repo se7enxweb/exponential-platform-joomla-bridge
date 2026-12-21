@@ -36,7 +36,7 @@ MKB_JOOMLA_ROOT=... MKB_JOOMLA_SOCKET=unix:///... MKB_JOOMLA_KEY=<base64 key of 
 MKB_JOOMLA_LOGIN=<an administrator> vendor/bin/phpunit --testsuite integration
 ```
 
-CI needs the repository secret `MKB_BUNDLE_TOKEN`.
+CI checks out the bundle and the profile from their public GitHub repositories.
 
 ## Code quality
 
