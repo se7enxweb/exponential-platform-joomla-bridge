@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Exponential\MultiKernel\Joomla\Tests\Unit;
 
+use Exp\Plugin\System\Expmkb\Extension\AssertionCheck;
 use Exponential\MultiKernel\Identity\AssertionSigner;
 use Exponential\MultiKernel\Identity\Identity;
 use Exponential\MultiKernel\Identity\KeyRing;
-use Exp\Plugin\System\Expmkb\Extension\AssertionCheck;
 use PHPUnit\Framework\TestCase;
 
 /** The standalone verifier inside the Joomla companion plugin accepts what the bundle signs, and nothing else. */
