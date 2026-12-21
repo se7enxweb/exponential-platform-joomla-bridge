@@ -33,7 +33,7 @@ final class JoomlaRunProvider implements RunProviderInterface
     public function refuse(array $args): ?string
     {
         foreach ($args as $a) {
-            if (strncmp($a, '-', strlen('-')) === 0) {
+            if (0 === strncmp($a, '-', strlen('-'))) {
                 continue;
             }
 

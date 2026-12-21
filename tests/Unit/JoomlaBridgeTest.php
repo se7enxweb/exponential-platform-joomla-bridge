@@ -41,7 +41,7 @@ final class JoomlaBridgeTest extends TestCase
     private function steps(array $options, string $mode = 'auto', array $gates = []): array
     {
         $archive = $this->archive;
-        $fetcher = new class ($archive) implements ReleaseFetcherInterface {
+        $fetcher = new class($archive) implements ReleaseFetcherInterface {
             private string $archive;
             public ?string $url = null;
 
