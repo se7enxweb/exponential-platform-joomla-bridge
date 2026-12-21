@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased (6.x)
+## 1.4.0.0 (2026-12-21)
 
-The first tagged release of this branch will be `6.0.0.0`.
+The first release of this branch.
 
 - Added: Joomla 5 and 6, proxy only: release install with a required SHA-256 check, PHP-FPM pool
   with site, administrator and api front controllers, signing key file.
