@@ -88,7 +88,6 @@ final class JoomlaBridgeTest extends TestCase
             [['joomla-sha256' => str_repeat('a', 64)], 'auto', [], '--joomla-release'],
             [['joomla-release' => '6.2.2'], 'auto', [], '--joomla-sha256'],
             [['joomla-release' => '5.4.12', 'joomla-sha256' => str_repeat('a', 64)], 'auto', [], 'does not match'],
-            [['joomla-release' => '6.2.2', 'joomla-sha256' => str_repeat('a', 64)], 'auto', ['joomla-global-state' => true], 'proxy mode only'],
         ] as [$options, $mode, $gates, $message]) {
             try {
                 $this->steps($options, $mode, $gates);
@@ -116,5 +115,11 @@ final class JoomlaBridgeTest extends TestCase
         $process->run();
         self::assertSame(0, $process->getExitCode(), $process->getErrorOutput());
         self::assertStringContainsString('scheduler:run', $process->getOutput());
+    }
+
+    public function testJoomlaIsProxiedEvenWithItsGateSet(): void
+    {
+        $this->expectException(\Exponential\MultiKernel\Compatibility\ModeRefusedException::class);
+        $this->steps(['joomla-release' => '6.2.2', 'joomla-sha256' => str_repeat('a', 64)], 'in-process', ['joomla-global-state' => true]);
     }
 }
