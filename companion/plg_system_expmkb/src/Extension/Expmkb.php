@@ -62,7 +62,40 @@ final class Expmkb extends CMSPlugin implements SubscriberInterface
         }
         $id = $this->linkedUserId((string) $claims['sub'], isset($claims['login']) ? (string) $claims['login'] : null);
         if (null !== $id) {
+            $this->applyRoles($id, (array) ($claims['roles'] ?? []));
             $this->getApplication()->loadIdentity(new User($id));
+        }
+    }
+
+    /**
+     * MKB-R14, R17: the roles the platform asserted (the instance's role map) that name a Joomla user
+     * group (by title, case-insensitive) become the user's groups; unknown roles are ignored, and
+     * with none known the user is left as it is. EXP_MKB_APPLY_ROLES=0 turns this off.
+     *
+     * @param list<mixed> $roles
+     */
+    private function applyRoles(int $id, array $roles): void
+    {
+        if ('0' === (string) getenv('EXP_MKB_APPLY_ROLES') || [] === $roles) {
+            return;
+        }
+        $db = $this->getDatabase();
+        $groups = $db->setQuery($db->getQuery(true)->select([$db->quoteName('id'), $db->quoteName('title')])->from($db->quoteName('#__usergroups')))->loadAssocList('id', 'title');
+        $wanted = array_map('strtolower', array_map('strval', $roles));
+        $ids = [];
+        foreach ($groups as $groupId => $title) {
+            if (\in_array(strtolower((string) $title), $wanted, true)) {
+                $ids[] = (int) $groupId;
+            }
+        }
+        if ([] === $ids) {
+            return;
+        }
+        sort($ids);
+        $have = array_map('intval', array_values(UserHelper::getUserGroups($id)));
+        sort($have);
+        if ($have !== $ids) {
+            UserHelper::setUserGroups($id, $ids);
         }
     }
 
