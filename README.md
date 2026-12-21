@@ -1,9 +1,11 @@
 # Exponential Platform Joomla bridge
 
+Joomla 6 next to Exponential Platform on every line from DXP 2.5 to 6.x, proxied with its own PHP-FPM pool: SHA-256 verified release install, signed administrator sign-in plugin, CSRF conformance checks, Joomla CLI and scheduler through exponential:kernel:run, backup-first removal.
+
 `se7enxweb/exponential-platform-joomla-bridge` adds Joomla 5 and 6 to the Exponential Platform
 Multi-Kernel Bridge (MKB), **proxy only**.
 
-> **Status: private, in development.** Not on Packagist and not released.
+> **Status:** on Packagist as the development version `6.x-dev`; tagged releases follow.
 
 Install guide: [`docs/install.md`](docs/install.md). Upgrade notes: [`UPGRADE.md`](UPGRADE.md).
 
