@@ -5,7 +5,7 @@ The first tagged release of this branch will be `5.0.0.0`.
 ## Development builds (before the first release)
 
 - The bridge now requires its profile package (`se7enxweb/exponential-platform-multi-kernel-profile-joomla`);
-  add its repository next to the bridge's until the first release.
+  Composer installs it from Packagist with the bridge.
 - `exponential:kernel:remove --purge` takes the bridge's data too (see `docs/install.md`).
 
 ## Moving to the next platform line
