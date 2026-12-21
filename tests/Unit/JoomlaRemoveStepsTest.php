@@ -26,7 +26,7 @@ final class JoomlaRemoveStepsTest extends TestCase
     {
         $db = &$this->db;
 
-        return new class ($db) implements TableStoreInterface {
+        return new class($db) implements TableStoreInterface {
             /** @var array<string, array<string, string>> */
             private $db;
 
@@ -99,7 +99,7 @@ final class JoomlaRemoveStepsTest extends TestCase
         $fs = new Filesystem();
         $fs->dumpFile($this->outside . '/configuration.php', "<?php\nclass JConfig {\n\tpublic \$dbtype = 'mysqli';\n\tpublic \$host = '127.0.0.1:3307';\n\tpublic \$user = 'j';\n\tpublic \$password = 'it\\'s';\n\tpublic \$db = 'joomla';\n\tpublic \$dbprefix = 'jx_';\n}\n");
         $fs->dumpFile($this->outside . '/plugins/system/expmkb/expmkb.php', '<?php');
-        $dsn = "mysql://j:it%27s@127.0.0.1:3307/joomla";
+        $dsn = 'mysql://j:it%27s@127.0.0.1:3307/joomla';
         $this->db[$dsn] = ['jx_users' => 'a', 'jx_content' => 'b', 'other' => 'c'];
         $bridge = new JoomlaRemoveSteps();
         $c = $this->context('portal', ['root' => $this->outside]);
